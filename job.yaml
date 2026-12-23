@@ -12,7 +12,7 @@ spec:
         command: ["python3","trans.py"]
       - name: earth
         image: ghcr.io/melikakh2024/earth:v1
-        command: ["python3","ingest.py"]
+        command: ["python3","Ingest.py"]
 
       restartPolicy: Never
   backoffLimit: 4
