@@ -21,13 +21,13 @@ spec:
       - name: postgres
         image: postgres:9.5
         imagePullPolicy: "IfNotPresent"
-      ports:
+        ports:
         - containerPort: 5432
-      volumeMounts:
-      - name: postgresdb
-        mountPath: /var/lib/postgresql/data
+        volumeMounts:
+        - name: postgresdb
+          mountPath: /var/lib/postgresql/data
 
       volumes:
       - name: postgresdb
         persistentVolumeClaim:
-            claimName: postgres-pv-claim
+          claimName: postgres-pv-claim
