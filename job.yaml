@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: earthquick
+spec:
+  template:
+    spec:
+
+      containers:
+      - name: trans
+        image: ghcr.io/melikakh2024/trans:v1
+        command: ["python","trans.py"]
+      - name: earth
+        image: ghcr.io/melikakh2024/earth:v1
+        command: ["python","ingest.py"]
+
+      restartPolicy: Never
+  backoffLimit: 4

@@ -1,0 +1,43 @@
+
+name: Deployment
+
+on:
+  workflow_run:
+    workflows:
+      - "CI Pipeline"
+    types:
+      - completed
+
+jobs:
+  container-job:
+    runs-on: self-hosted
+
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull trans image
+        run: docker pull ghcr.io/melikakh2024/trans:v1
+
+      - name: Pull earth image
+        run: docker pull ghcr.io/melikakh2024/earth:v1
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Apply Deployment
+        run: kubectl apply -f deployment.yaml
+
+      - name: Apply Service
+        run: kubectl apply -f service.yaml
+
+      - name: Apply Job
+        run: kubectl apply -f job.yaml
