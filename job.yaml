@@ -9,10 +9,10 @@ spec:
       containers:
       - name: trans
         image: ghcr.io/melikakh2024/trans:v1
-        command: ["python","trans.py"]
+        command: ["python3","trans.py"]
       - name: earth
         image: ghcr.io/melikakh2024/earth:v1
-        command: ["python","ingest.py"]
+        command: ["python3","ingest.py"]
 
       restartPolicy: Never
   backoffLimit: 4
