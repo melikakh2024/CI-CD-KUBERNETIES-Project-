@@ -23,11 +23,3 @@ spec:
         imagePullPolicy: "IfNotPresent"
         ports:
         - containerPort: 5432
-        volumeMounts:
-        - name: postgresdb
-          mountPath: /var/lib/postgresql/data
-
-      volumes:
-      - name: postgresdb
-        persistentVolumeClaim:
-          claimName: postgres-pv-claim
