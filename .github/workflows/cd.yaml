@@ -25,10 +25,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Pull trans image
-        run: docker pull ghcr.io/melikakh2024/trans:v1
+        run: docker pull ghcr.io/melikakh2024/trans:v2
 
       - name: Pull earth image
-        run: docker pull ghcr.io/melikakh2024/earth:v1
+        run: docker pull ghcr.io/melikakh2024/earth:v2
 
       - name: Checkout
         uses: actions/checkout@v7
